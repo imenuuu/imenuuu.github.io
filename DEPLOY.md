@@ -38,8 +38,8 @@ npm run deploy
 
 1. GitHub 저장소로 이동
 2. Settings > Pages 메뉴로 이동
-3. Source를 "main" 브랜치로 설정
-4. 폴더는 "/ (root)" 또는 "/build"로 설정 (배포 방식에 따라)
+3. Source를 "gh-pages" 브랜치로 설정
+4. 폴더는 "/ (root)"로 설정
 5. Save 클릭
 
 ## 배포 후 확인
@@ -51,9 +51,9 @@ npm run deploy
 
 ### 404 에러가 발생하는 경우
 - `package.json`의 `homepage` 필드가 올바른지 확인
-- GitHub Pages 설정에서 Source가 "main" 브랜치로 설정되어 있는지 확인
+- GitHub Pages 설정에서 Source가 "gh-pages" 브랜치로 설정되어 있는지 확인
 - 배포 후 몇 분 기다린 후 다시 시도
-- main 브랜치에 build 폴더의 파일들이 올라갔는지 확인
+- gh-pages 브랜치에 build 폴더의 파일들이 올라갔는지 확인
 
 ### 빌드 에러가 발생하는 경우
 - `npm run build`를 먼저 실행하여 빌드가 성공하는지 확인
