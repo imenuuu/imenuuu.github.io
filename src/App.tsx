@@ -6,6 +6,7 @@ import Skills from './sections/Skills';
 import Experience from './sections/Experience';
 import Projects from './sections/Projects';
 import Awards from './sections/Awards';
+import Contact from './sections/Contact';
 
 function App() {
   return (
@@ -17,10 +18,26 @@ function App() {
       <Experience />
       <Projects />
       <Awards />
+      <Contact />
       
       <footer className="py-8 px-6 bg-dark-surface border-t border-gray-800">
-        <div className="container mx-auto text-center text-gray-400">
-          <p>© 2026 임현우. All rights reserved.</p>
+        <div className="container mx-auto text-center">
+          <div className="flex flex-col md:flex-row items-center justify-center gap-4 mb-4">
+            <a 
+              href="mailto:hyunwoo892579@gmail.com" 
+              className="text-gray-400 hover:text-blue-400 transition-colors flex items-center gap-2"
+            >
+              <span>hyunwoo892579@gmail.com</span>
+            </a>
+            <span className="text-gray-600 hidden md:inline">|</span>
+            <a 
+              href="tel:01049177671" 
+              className="text-gray-400 hover:text-green-400 transition-colors flex items-center gap-2"
+            >
+              <span>010-4917-7671</span>
+            </a>
+          </div>
+          <p className="text-gray-400">© 2026 임현우. All rights reserved.</p>
         </div>
       </footer>
     </div>
