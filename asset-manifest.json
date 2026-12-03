@@ -1,0 +1,14 @@
+{
+  "files": {
+    "main.css": "/static/css/main.97d37d69.css",
+    "main.js": "/static/js/main.f3b4296a.js",
+    "static/media/임현우_증명사진.jpeg": "/static/media/임현우_증명사진.5915e2696e91d09e12f7.jpeg",
+    "index.html": "/index.html",
+    "main.97d37d69.css.map": "/static/css/main.97d37d69.css.map",
+    "main.f3b4296a.js.map": "/static/js/main.f3b4296a.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.97d37d69.css",
+    "static/js/main.f3b4296a.js"
+  ]
+}
