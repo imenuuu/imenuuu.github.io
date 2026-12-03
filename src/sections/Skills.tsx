@@ -1,16 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useLanguage } from '../contexts/LanguageContext';
 import { skills } from '../data/skills';
 
 const Skills: React.FC = () => {
+  const { t } = useLanguage();
   const categories = ['backend', 'frontend', 'cloud', 'database', 'devops'] as const;
-  const categoryLabels = {
-    backend: 'Backend',
-    frontend: 'Frontend',
-    cloud: 'Cloud',
-    database: 'Database',
-    devops: 'DevOps/Tools'
-  };
 
   return (
     <section id="skills" className="py-20 px-6 bg-dark-surface">
@@ -23,9 +18,9 @@ const Skills: React.FC = () => {
           className="text-center mb-12"
         >
           <h2 className="text-4xl font-bold mb-4">
-            <span className="text-gradient">Skills</span>
+            <span className="text-gradient">{t('skills.title')}</span>
           </h2>
-          <p className="text-gray-400">주요 기술 스택</p>
+          <p className="text-gray-400">{t('skills.subtitle')}</p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
@@ -41,7 +36,7 @@ const Skills: React.FC = () => {
                 className="bg-dark-card rounded-lg p-6 shadow-xl"
               >
                 <h3 className="text-xl font-semibold mb-4 text-white">
-                  {categoryLabels[category]}
+                  {t(`skills.${category}`)}
                 </h3>
                 <div className="space-y-4">
                   {categorySkills.map((skill, index) => {

@@ -1,8 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { HiArrowDown } from 'react-icons/hi';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const Hero: React.FC = () => {
+  const { t } = useLanguage();
   return (
     <section id="hero" className="min-h-screen flex items-center justify-center relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-blue-900/20 via-purple-900/20 to-pink-900/20"></div>
@@ -19,7 +21,7 @@ const Hero: React.FC = () => {
             transition={{ delay: 0.2, duration: 0.8 }}
             className="text-lg md:text-xl text-gray-400 mb-4"
           >
-            안되면 될 때까지
+            {t('hero.motto')}
           </motion.p>
           
           <motion.h1
@@ -28,10 +30,10 @@ const Hero: React.FC = () => {
             transition={{ delay: 0.4, duration: 0.8 }}
             className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6"
           >
-            <span className="text-gradient">몰입하는 풀스택 개발자</span>
+            <span className="text-gradient">{t('hero.title')}</span>
             <br />
             <br />
-            <span className="text-white">임현우</span>
+            <span className="text-white">{t('hero.name')}</span>
           </motion.h1>
           
           <motion.p
@@ -40,9 +42,9 @@ const Hero: React.FC = () => {
             transition={{ delay: 0.6, duration: 0.8 }}
             className="text-xl md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto"
           >
-            안정적이고 확장 가능한 백엔드 시스템과 사용자 친화적인 프론트엔드를 설계하고 구현합니다.
+            {t('hero.description')}
             <br />
-            성능 최적화와 사용자 경험 개선에 집중합니다.
+            {t('hero.description2')}
           </motion.p>
         </motion.div>
         

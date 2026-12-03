@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { useLanguage } from '../contexts/LanguageContext';
 import { projects } from '../data/projects';
 import ProjectModal from '../components/ProjectModal';
 import { Project } from '../data/projects';
 
 const Projects: React.FC = () => {
+  const { t } = useLanguage();
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -24,9 +26,9 @@ const Projects: React.FC = () => {
           className="text-center mb-12"
         >
           <h2 className="text-4xl font-bold mb-4">
-            <span className="text-gradient">Projects</span>
+            <span className="text-gradient">{t('projects.title')}</span>
           </h2>
-          <p className="text-gray-400">사이드 프로젝트 및 동아리 활동</p>
+          <p className="text-gray-400">{t('projects.subtitle')}</p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -75,7 +77,7 @@ const Projects: React.FC = () => {
               </div>
               
               <div className="text-blue-400 hover:text-blue-300 transition-colors">
-                클릭하여 자세히 보기 →
+                {t('projects.clickToView')}
               </div>
             </motion.div>
           ))}

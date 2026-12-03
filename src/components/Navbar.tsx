@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const { language, setLanguage, t } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -13,12 +15,13 @@ const Navbar: React.FC = () => {
   }, []);
 
   const navItems = [
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Awards', href: '#awards' },
-    { name: 'Contact', href: '#contact' },
+    { key: 'about', href: '#about' },
+    { key: 'skills', href: '#skills' },
+    { key: 'experience', href: '#experience' },
+    { key: 'activities', href: '#activities' },
+    { key: 'projects', href: '#projects' },
+    { key: 'awards', href: '#awards' },
+    { key: 'contact', href: '#contact' },
   ];
 
   return (
@@ -36,19 +39,29 @@ const Navbar: React.FC = () => {
             className="text-xl font-bold text-gradient"
             whileHover={{ scale: 1.05 }}
           >
-            임현우
+            {t('hero.name')}
           </motion.a>
-          <div className="hidden md:flex space-x-8">
+          <div className="flex items-center space-x-4 md:space-x-8">
+            <div className="hidden md:flex items-center space-x-8">
             {navItems.map((item) => (
               <motion.a
-                key={item.name}
+                  key={item.key}
                 href={item.href}
                 className="text-gray-300 hover:text-white transition-colors"
                 whileHover={{ y: -2 }}
               >
-                {item.name}
+                  {t(`nav.${item.key}`)}
               </motion.a>
             ))}
+            </div>
+            <motion.button
+              onClick={() => setLanguage(language === 'ko' ? 'en' : 'ko')}
+              className="px-3 py-1.5 bg-blue-500/20 hover:bg-blue-500/30 text-blue-300 rounded-lg transition-colors text-sm font-semibold border border-blue-500/30"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              {language === 'ko' ? 'EN' : '한'}
+            </motion.button>
           </div>
         </div>
       </div>

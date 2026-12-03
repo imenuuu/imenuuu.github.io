@@ -1,25 +1,19 @@
 import React from 'react';
+import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
 import Navbar from './components/Navbar';
 import Hero from './sections/Hero';
 import About from './sections/About';
 import Skills from './sections/Skills';
 import Experience from './sections/Experience';
+import Activities from './sections/Activities';
 import Projects from './sections/Projects';
 import Awards from './sections/Awards';
 import Contact from './sections/Contact';
 
-function App() {
+const Footer: React.FC = () => {
+  const { t } = useLanguage();
+  
   return (
-    <div className="min-h-screen bg-dark-bg">
-      <Navbar />
-      <Hero />
-      <About />
-      <Skills />
-      <Experience />
-      <Projects />
-      <Awards />
-      <Contact />
-      
       <footer className="py-8 px-6 bg-dark-surface border-t border-gray-800">
         <div className="container mx-auto text-center">
           <div className="flex flex-col md:flex-row items-center justify-center gap-4 mb-4">
@@ -37,10 +31,28 @@ function App() {
               <span>010-4917-7671</span>
             </a>
           </div>
-          <p className="text-gray-400">© 2026 임현우. All rights reserved.</p>
+        <p className="text-gray-400">{t('footer.copyright')}</p>
         </div>
       </footer>
+  );
+};
+
+function App() {
+  return (
+    <LanguageProvider>
+      <div className="min-h-screen bg-dark-bg">
+        <Navbar />
+        <Hero />
+        <About />
+        <Skills />
+        <Experience />
+        <Activities />
+        <Projects />
+        <Awards />
+        <Contact />
+        <Footer />
     </div>
+    </LanguageProvider>
   );
 }
 

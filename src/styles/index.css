@@ -17,3 +17,35 @@
     @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-500 to-pink-900;
   }
 }
+
+/* Print Styles - 포트폴리오 PDF 출력용 최소 설정 */
+@media print {
+  /* 각 섹션이 중간에 잘리지 않도록 */
+  #hero,
+  #about,
+  #skills,
+  #experience,
+  #activities,
+  #projects,
+  #awards,
+  #contact {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* 카드들이 중간에 잘리지 않도록 */
+  .bg-dark-card,
+  .bg-dark-surface {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* 너무 커서 잘리는 것 방지용 전체 스케일 (필요시 조정) */
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    transform-origin: top left;
+    transform: scale(0.9);
+  }
+}
+

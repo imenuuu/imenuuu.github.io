@@ -1,18 +1,38 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useLanguage } from '../contexts/LanguageContext';
 import { awards } from '../data/awards';
 import { FaTrophy } from 'react-icons/fa';
 
 const Awards: React.FC = () => {
+  const { t } = useLanguage();
+  
   const getAwardColor = (title: string) => {
-    if (title.includes('대상')) return 'from-yellow-500 to-orange-500';
-    if (title.includes('우수상')) return 'from-blue-500 to-purple-500';
-    if (title.includes('장려상')) return 'from-green-500 to-teal-500';
+    if (title.includes('대상') || title.includes('Grand Prize')) return 'from-yellow-500 to-orange-500';
+    if (title.includes('우수상') || title.includes('Excellence')) return 'from-blue-500 to-purple-500';
+    if (title.includes('장려상') || title.includes('Encouragement')) return 'from-green-500 to-teal-500';
     return 'from-gray-500 to-gray-600';
   };
 
+  const getAwardIconColor = (title: string) => {
+    if (title.includes('대상') || title.includes('Grand Prize')) return 'text-yellow-500';
+    if (title.includes('우수상') || title.includes('Excellence')) return 'text-blue-500';
+    if (title.includes('장려상') || title.includes('Encouragement')) return 'text-green-500';
+    return 'text-gray-500';
+  };
+
+  if (!awards || awards.length === 0) {
+    return (
+      <section id="awards" className="py-20 px-6 bg-dark-surface">
+        <div className="container mx-auto max-w-6xl text-center">
+          <p className="text-gray-400">수상 내역이 없습니다.</p>
+        </div>
+      </section>
+    );
+  }
+
   return (
-    <section id="awards" className="py-20 px-6">
+    <section id="awards" className="py-20 px-6 bg-dark-surface min-h-[400px]">
       <div className="container mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -22,9 +42,9 @@ const Awards: React.FC = () => {
           className="text-center mb-12"
         >
           <h2 className="text-4xl font-bold mb-4">
-            <span className="text-gradient">Awards</span>
+            <span className="text-gradient">{t('awards.title')}</span>
           </h2>
-          <p className="text-gray-400">수상 내역</p>
+          <p className="text-gray-400">{t('awards.subtitle')}</p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -41,7 +61,7 @@ const Awards: React.FC = () => {
               
               <div className="relative z-10">
                 <div className="flex items-center mb-4">
-                  <FaTrophy className={`text-4xl bg-gradient-to-br ${getAwardColor(award.title)} bg-clip-text text-transparent`} />
+                  <FaTrophy className={`text-4xl ${getAwardIconColor(award.title)}`} />
                   <div className="ml-4">
                     <h3 className={`text-2xl font-bold bg-gradient-to-r ${getAwardColor(award.title)} bg-clip-text text-transparent`}>
                       {award.title}

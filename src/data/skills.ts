@@ -15,7 +15,17 @@ import {
   SiMariadb,
   SiPostgresql,
   SiGit,
-  SiJira
+  SiJira,
+  SiOracle,
+  SiSlack,
+  SiDiscord,
+  SiNotion,
+  SiAmazonrds,
+  SiAmazonec2,
+  SiAmazons3,
+  SiAmazoncloudwatch,
+  SiAmazonroute53,
+  SiAmazondynamodb
 } from 'react-icons/si';
 import { FaDatabase, FaJava } from 'react-icons/fa';
 
@@ -33,6 +43,7 @@ export const skills: Skill[] = [
   { name: 'JPA', icon: FaDatabase, category: 'backend' },
   { name: 'Spring Security', icon: SiSpringboot, category: 'backend' },
   { name: 'WebFlux', icon: SiSpringboot, category: 'backend' },
+  { name: 'QueryDSL', icon: FaDatabase, category: 'backend' },
   
   // Frontend
   { name: 'JavaScript', icon: SiJavascript, category: 'frontend' },
@@ -42,10 +53,14 @@ export const skills: Skill[] = [
   { name: 'JSP', icon: FaJava, category: 'frontend' },
   
   // Cloud
-  { name: 'AWS EC2', icon: SiAmazonaws, category: 'cloud' },
-  { name: 'AWS RDS', icon: SiAmazonaws, category: 'cloud' },
-  { name: 'AWS S3', icon: SiAmazonaws, category: 'cloud' },
-  { name: 'ElastiCache', icon: SiAmazonaws, category: 'cloud' },
+  { name: 'AWS EC2', icon: SiAmazonec2, category: 'cloud' },
+  { name: 'AWS RDS', icon: SiAmazonrds, category: 'cloud' },
+  { name: 'AWS S3', icon: SiAmazons3, category: 'cloud' },
+  { name: 'AWS Load Balancer', icon: SiAmazonaws, category: 'cloud' },
+  { name: 'AWS CloudWatch', icon: SiAmazoncloudwatch, category: 'cloud' },
+  { name: 'AWS Auto Scaling', icon: SiAmazonaws, category: 'cloud' },
+  { name: 'AWS Route53', icon: SiAmazonroute53, category: 'cloud' },
+  { name: 'ElastiCache', icon: SiAmazondynamodb, category: 'cloud' },
   { name: 'Beanstalk', icon: SiAmazonaws, category: 'cloud' },
   { name: 'CloudFront', icon: SiAmazonaws, category: 'cloud' },
   
@@ -55,10 +70,14 @@ export const skills: Skill[] = [
   { name: 'PostgreSQL', icon: SiPostgresql, category: 'database' },
   { name: 'Redis', icon: SiRedis, category: 'database' },
   { name: 'Kafka', icon: SiApachekafka, category: 'database' },
+  { name: 'Oracle', icon: SiOracle, category: 'database' },
   
   // DevOps/Tools
   { name: 'Docker', icon: SiDocker, category: 'devops' },
   { name: 'Jenkins', icon: SiJenkins, category: 'devops' },
   { name: 'Git', icon: SiGit, category: 'devops' },
   { name: 'Jira', icon: SiJira, category: 'devops' },
+  { name: 'Slack', icon: SiSlack, category: 'devops' },
+  { name: 'Discord', icon: SiDiscord, category: 'devops' },
+  { name: 'Notion', icon: SiNotion, category: 'devops' },
 ];
