@@ -84,11 +84,11 @@ export const experiences: Experience[] = [
     position: '백엔드 개발자 (프리랜서)',
     period: '2023.10 - 2024.03',
     type: '외주',
-    description: '한화시스템 REST API 개발 외주 프로젝트를 담당했습니다. 주문, 공간관리, 리뷰, 1:1문의 등 다양한 비즈니스 로직을 구현하며, 복잡한 도메인 모델링과 API 설계 경험을 쌓았습니다.',
+    description: '한화비전 REST API 개발 외주 프로젝트를 담당했습니다. 주문, 공간관리, 리뷰, 1:1문의 등 다양한 비즈니스 로직을 구현하며, 복잡한 도메인 모델링과 API 설계 경험을 쌓았습니다.',
     projects: [
       {
-        title: '한화시스템 REST API 개발',
-        description: '한화시스템을 위한 REST API 개발 프로젝트로, 주문 관리, 공간 관리, 리뷰 시스템, 1:1 문의 등 다양한 기능을 구현했습니다. Spring Boot와 Java를 활용하여 안정적이고 확장 가능한 백엔드 시스템을 구축했습니다.',
+        title: '한화비전 REST API 개발',
+        description: '한화비전을 위한 REST API 개발 프로젝트로, 주문 관리, 공간 관리, 리뷰 시스템, 1:1 문의 등 다양한 기능을 구현했습니다. Spring Boot와 Java를 활용하여 안정적이고 확장 가능한 백엔드 시스템을 구축했습니다.',
         technologies: ['Spring Boot', 'Java', 'REST API', 'JPA', 'Spring Security'],
         achievements: [
           '주문 관리 시스템 API 개발',
